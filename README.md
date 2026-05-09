@@ -6,6 +6,7 @@
   - [YAML Linting](#yaml-linting)
   - [pre-commit hooks](#pre-commit-hooks)
   - [Pylint for python linting](#pylint-for-python-linting)
+  - [Markdown Linting](#markdown-linting)
 
 <!-- /TOC -->
 
@@ -55,3 +56,7 @@ pylint .
 # lint with a custom configuration file
 pylint --rcfile=.pylintrc my_file.py
 ```
+
+## Markdown Linting
+
+- markdownlint rules have been defined in `.markdownlint.yaml` and are enforced via `pymarkdownlint` pre-commit hooks
