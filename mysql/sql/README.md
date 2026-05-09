@@ -57,8 +57,8 @@ quit
 ## MODIFY column type
 
 ```sql
-ALTER TABLE table_name    
-MODIFY column_name datatype;  
+ALTER TABLE table_name
+MODIFY column_name datatype;
 ```
 
 ## SHOW users
@@ -89,16 +89,16 @@ SELECT
     QUARTER(CURRENT_DATE())     AS this_quarter,
     MONTH(CURRENT_DATE())       AS this_month,
     DAY(CURRENT_DATE())         AS this_day,
-    
+
     DAYOFYEAR(CURRENT_DATE())   AS day_of_year,
     DAYOFMONTH(CURRENT_DATE())  AS day_of_month,
-    
+
     #1 = Sunday, 2 = Monday, …, 7 = Saturday)
-    DAYOFWEEK(CURRENT_DATE())   AS day_of_week, 
-    
-    #0 = Monday, 1 = Tuesday, … 6 = Sunday  
-    WEEKDAY(CURRENT_DATE())     AS weekday_num,  
-    
+    DAYOFWEEK(CURRENT_DATE())   AS day_of_week,
+
+    #0 = Monday, 1 = Tuesday, … 6 = Sunday
+    WEEKDAY(CURRENT_DATE())     AS weekday_num,
+
     WEEKOFYEAR(CURRENT_DATE())  AS week_num_us,
     WEEK(CURRENT_DATE())        AS week_num_us
 ```
@@ -108,7 +108,7 @@ SELECT
 ```sql
 SELECT
     CURRENT_TIMESTAMP                        AS my_local_date_and_time,
-    EXTRACT(YEAR FROM CURRENT_TIMESTAMP)     AS current_year,            
+    EXTRACT(YEAR FROM CURRENT_TIMESTAMP)     AS current_year,
     EXTRACT(QUARTER FROM CURRENT_TIMESTAMP)  AS current_quarter,
     EXTRACT(month FROM CURRENT_TIMESTAMP)    AS current_month,
     EXTRACT(week FROM CURRENT_TIMESTAMP)     AS current_week,
@@ -157,7 +157,7 @@ SELECT
     PERIOD_ADD(201801,-3) AS 3_month_ago,
 
 # get current year month
-    CONCAT(YEAR(NOW()),  
+    CONCAT(YEAR(NOW()),
         CASE
             WHEN MONTH(NOW()) < 10 THEN CONCAT(0, MONTH(NOW()))
             ELSE  MONTH(NOW())
@@ -165,7 +165,7 @@ SELECT
 
 
 # dynamic input month
-    PERIOD_ADD(CONCAT(YEAR(NOW()),  
+    PERIOD_ADD(CONCAT(YEAR(NOW()),
                     CASE
                         WHEN MONTH(NOW()) < 10 THEN CONCAT(0, MONTH(NOW()))
                         ELSE MONTH(NOW())

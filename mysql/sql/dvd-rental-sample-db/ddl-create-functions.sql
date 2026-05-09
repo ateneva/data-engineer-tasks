@@ -117,7 +117,7 @@ BEGIN
      AND store_id = p_store_id
      AND inventory_in_stock(inventory_id)
      INTO p_film_count;
-END; 
+END;
 
 
 CREATE PROCEDURE IF NOT EXISTS film_not_in_stock(IN p_film_id INT, IN p_store_id INT, OUT p_film_count INT)
@@ -149,7 +149,7 @@ BEGIN
   AND inventory_id = p_inventory_id;
 
   RETURN v_customer_id;
-END; 
+END;
 
 CREATE FUNCTION IF NOT EXISTS inventory_in_stock(p_inventory_id INT) RETURNS BOOLEAN
 READS SQL DATA

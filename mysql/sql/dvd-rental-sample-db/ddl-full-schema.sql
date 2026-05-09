@@ -69,7 +69,7 @@ CREATE TABLE address (
   PRIMARY KEY  (address_id),
   KEY idx_fk_city_id (city_id),
   /*!50705 SPATIAL KEY `idx_location` (location),*/
-  CONSTRAINT `fk_address_city` FOREIGN KEY (city_id) 
+  CONSTRAINT `fk_address_city` FOREIGN KEY (city_id)
     REFERENCES city (city_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -95,7 +95,7 @@ CREATE TABLE city (
   last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY  (city_id),
   KEY idx_fk_country_id (country_id),
-  CONSTRAINT `fk_city_country` FOREIGN KEY (country_id) 
+  CONSTRAINT `fk_city_country` FOREIGN KEY (country_id)
     REFERENCES country (country_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -128,10 +128,10 @@ CREATE TABLE customer (
   KEY idx_fk_store_id (store_id),
   KEY idx_fk_address_id (address_id),
   KEY idx_last_name (last_name),
-  CONSTRAINT fk_customer_address FOREIGN KEY (address_id) 
+  CONSTRAINT fk_customer_address FOREIGN KEY (address_id)
     REFERENCES address (address_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_customer_store FOREIGN KEY (store_id) 
+  CONSTRAINT fk_customer_store FOREIGN KEY (store_id)
     REFERENCES store (store_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -157,10 +157,10 @@ CREATE TABLE film (
   KEY idx_title (title),
   KEY idx_fk_language_id (language_id),
   KEY idx_fk_original_language_id (original_language_id),
-  CONSTRAINT fk_film_language FOREIGN KEY (language_id) 
+  CONSTRAINT fk_film_language FOREIGN KEY (language_id)
     REFERENCES language (language_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_film_language_original FOREIGN KEY (original_language_id) 
+  CONSTRAINT fk_film_language_original FOREIGN KEY (original_language_id)
     REFERENCES language (language_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -174,10 +174,10 @@ CREATE TABLE film_actor (
   last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY  (actor_id,film_id),
   KEY idx_fk_film_id (`film_id`),
-  CONSTRAINT fk_film_actor_actor FOREIGN KEY (actor_id) 
+  CONSTRAINT fk_film_actor_actor FOREIGN KEY (actor_id)
     REFERENCES actor (actor_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_film_actor_film FOREIGN KEY (film_id) 
+  CONSTRAINT fk_film_actor_film FOREIGN KEY (film_id)
     REFERENCES film (film_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -190,18 +190,18 @@ CREATE TABLE film_category (
   category_id TINYINT UNSIGNED NOT NULL,
   last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (film_id, category_id),
-  CONSTRAINT fk_film_category_film FOREIGN KEY (film_id) 
+  CONSTRAINT fk_film_category_film FOREIGN KEY (film_id)
     REFERENCES film (film_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_film_category_category FOREIGN KEY (category_id) 
+  CONSTRAINT fk_film_category_category FOREIGN KEY (category_id)
     REFERENCES category (category_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Table structure for table `film_text`
--- 
+--
 -- InnoDB added FULLTEXT support in 5.6.10. If you use an
--- earlier version, then consider upgrading (recommended) or 
+-- earlier version, then consider upgrading (recommended) or
 -- changing InnoDB to MyISAM as the film_text engine
 --
 
@@ -289,10 +289,10 @@ CREATE TABLE inventory (
   PRIMARY KEY  (inventory_id),
   KEY idx_fk_film_id (film_id),
   KEY idx_store_id_film_id (store_id,film_id),
-  CONSTRAINT fk_inventory_store FOREIGN KEY (store_id) 
+  CONSTRAINT fk_inventory_store FOREIGN KEY (store_id)
     REFERENCES store (store_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_inventory_film FOREIGN KEY (film_id) 
+  CONSTRAINT fk_inventory_film FOREIGN KEY (film_id)
     REFERENCES film (film_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -316,13 +316,13 @@ CREATE TABLE staff (
   PRIMARY KEY  (staff_id),
   KEY idx_fk_store_id (store_id),
   KEY idx_fk_address_id (address_id),
-  CONSTRAINT fk_staff_store FOREIGN KEY (store_id) 
+  CONSTRAINT fk_staff_store FOREIGN KEY (store_id)
     REFERENCES store (store_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
   CONSTRAINT fk_store_staff FOREIGN KEY (staff_id)
     REFERENCES store (manager_staff_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_staff_address FOREIGN KEY (address_id) 
+  CONSTRAINT fk_staff_address FOREIGN KEY (address_id)
     REFERENCES address (address_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -344,13 +344,13 @@ CREATE TABLE rental (
   KEY idx_fk_inventory_id (inventory_id),
   KEY idx_fk_customer_id (customer_id),
   KEY idx_fk_staff_id (staff_id),
-  CONSTRAINT fk_rental_staff FOREIGN KEY (staff_id) 
+  CONSTRAINT fk_rental_staff FOREIGN KEY (staff_id)
     REFERENCES staff (staff_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_rental_inventory FOREIGN KEY (inventory_id) 
+  CONSTRAINT fk_rental_inventory FOREIGN KEY (inventory_id)
     REFERENCES inventory (inventory_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_rental_customer FOREIGN KEY (customer_id) 
+  CONSTRAINT fk_rental_customer FOREIGN KEY (customer_id)
     REFERENCES customer (customer_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -370,13 +370,13 @@ CREATE TABLE payment (
   PRIMARY KEY  (payment_id),
   KEY idx_fk_staff_id (staff_id),
   KEY idx_fk_customer_id (customer_id),
-  CONSTRAINT fk_payment_rental FOREIGN KEY (rental_id) 
+  CONSTRAINT fk_payment_rental FOREIGN KEY (rental_id)
     REFERENCES rental (rental_id) ON DELETE SET NULL ON UPDATE CASCADE,
 
-  CONSTRAINT fk_payment_customer FOREIGN KEY (customer_id) 
+  CONSTRAINT fk_payment_customer FOREIGN KEY (customer_id)
     REFERENCES customer (customer_id) ON DELETE RESTRICT ON UPDATE CASCADE,
 
-  CONSTRAINT fk_payment_staff FOREIGN KEY (staff_id) 
+  CONSTRAINT fk_payment_staff FOREIGN KEY (staff_id)
     REFERENCES staff (staff_id) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -388,20 +388,20 @@ CREATE TABLE payment (
 
 CREATE VIEW customer_list
 AS
-SELECT 
-    cu.customer_id AS ID, 
-    CONCAT(cu.first_name, _utf8mb4' ', cu.last_name) AS name, 
-    a.address AS address, 
+SELECT
+    cu.customer_id AS ID,
+    CONCAT(cu.first_name, _utf8mb4' ', cu.last_name) AS name,
+    a.address AS address,
     a.postal_code AS `zip code`,
-	a.phone AS phone, 
-    city.city AS city, 
-    country.country AS country, 
-    IF(cu.active, _utf8mb4'active',_utf8mb4'') AS notes, 
+	a.phone AS phone,
+    city.city AS city,
+    country.country AS country,
+    IF(cu.active, _utf8mb4'active',_utf8mb4'') AS notes,
     cu.store_id AS SID
-FROM customer AS cu 
-    JOIN address AS a 
+FROM customer AS cu
+    JOIN address AS a
         ON cu.address_id = a.address_id JOIN city ON a.city_id = city.city_id
-	JOIN country 
+	JOIN country
         ON city.country_id = country.country_id;
 
 --
@@ -410,19 +410,19 @@ FROM customer AS cu
 
 CREATE VIEW film_list
 AS
-SELECT 
-    film.film_id AS FID, 
-    film.title AS title, 
-    film.description AS description, 
-    category.name AS category, 
+SELECT
+    film.film_id AS FID,
+    film.title AS title,
+    film.description AS description,
+    category.name AS category,
     film.rental_rate AS price,
-	film.length AS length, 
-    film.rating AS rating, 
+	film.length AS length,
+    film.rating AS rating,
     GROUP_CONCAT(CONCAT(actor.first_name, _utf8mb4' ', actor.last_name) SEPARATOR ', ') AS actors
-FROM category 
-    LEFT JOIN film_category 
-        ON category.category_id = film_category.category_id 
-    LEFT JOIN film 
+FROM category
+    LEFT JOIN film_category
+        ON category.category_id = film_category.category_id
+    LEFT JOIN film
         ON film_category.film_id = film.film_id
         JOIN film_actor ON film.film_id = film_actor.film_id
 	JOIN actor ON film_actor.actor_id = actor.actor_id
@@ -434,25 +434,25 @@ GROUP BY film.film_id, category.name;
 
 CREATE VIEW nicer_but_slower_film_list
 AS
-SELECT 
-    film.film_id AS FID, 
-    film.title AS title, 
-    film.description AS description, 
-    category.name AS category, 
+SELECT
+    film.film_id AS FID,
+    film.title AS title,
+    film.description AS description,
+    category.name AS category,
     film.rental_rate AS price,
-	film.length AS length, 
-    film.rating AS rating, 
+	film.length AS length,
+    film.rating AS rating,
     GROUP_CONCAT(CONCAT(CONCAT(UCASE(SUBSTR(actor.first_name,1,1)),
 	LCASE(SUBSTR(actor.first_name,2,LENGTH(actor.first_name))),_utf8mb4' ',
     CONCAT(UCASE(SUBSTR(actor.last_name,1,1)),
 	    LCASE(SUBSTR(actor.last_name,2,LENGTH(actor.last_name)))))) SEPARATOR ', ') AS actors
-FROM category 
-    LEFT JOIN film_category 
-        ON category.category_id = film_category.category_id 
+FROM category
+    LEFT JOIN film_category
+        ON category.category_id = film_category.category_id
     LEFT JOIN film
      ON film_category.film_id = film.film_id
         JOIN film_actor ON film.film_id = film_actor.film_id
-	JOIN actor 
+	JOIN actor
         ON film_actor.actor_id = actor.actor_id
 GROUP BY film.film_id, category.name;
 
@@ -462,21 +462,21 @@ GROUP BY film.film_id, category.name;
 
 CREATE VIEW staff_list
 AS
-SELECT 
-    s.staff_id AS ID, 
-    CONCAT(s.first_name, _utf8mb4' ', s.last_name) AS name, 
-    a.address AS address, 
-    a.postal_code AS `zip code`, 
+SELECT
+    s.staff_id AS ID,
+    CONCAT(s.first_name, _utf8mb4' ', s.last_name) AS name,
+    a.address AS address,
+    a.postal_code AS `zip code`,
     a.phone AS phone,
-	city.city AS city, 
-    country.country AS country, 
+	city.city AS city,
+    country.country AS country,
     s.store_id AS SID
-FROM staff AS s 
-    JOIN address AS a 
-        ON s.address_id = a.address_id 
-    JOIN city 
+FROM staff AS s
+    JOIN address AS a
+        ON s.address_id = a.address_id
+    JOIN city
         ON a.city_id = city.city_id
-	JOIN country 
+	JOIN country
         ON city.country_id = country.country_id;
 
 --
@@ -490,19 +490,19 @@ CONCAT(c.city, _utf8mb4',', cy.country) AS store
 , CONCAT(m.first_name, _utf8mb4' ', m.last_name) AS manager
 , SUM(p.amount) AS total_sales
 FROM payment AS p
-INNER JOIN rental AS r 
+INNER JOIN rental AS r
     ON p.rental_id = r.rental_id
-INNER JOIN inventory AS i 
+INNER JOIN inventory AS i
     ON r.inventory_id = i.inventory_id
-INNER JOIN store AS s 
+INNER JOIN store AS s
     ON i.store_id = s.store_id
-INNER JOIN address AS a 
+INNER JOIN address AS a
     ON s.address_id = a.address_id
-INNER JOIN city AS c 
+INNER JOIN city AS c
     ON a.city_id = c.city_id
-INNER JOIN country AS cy 
+INNER JOIN country AS cy
     ON c.country_id = cy.country_id
-INNER JOIN staff AS m 
+INNER JOIN staff AS m
     ON s.manager_staff_id = m.staff_id
 GROUP BY s.store_id
 ORDER BY cy.country, c.city;
@@ -520,15 +520,15 @@ SELECT
 c.name AS category
 , SUM(p.amount) AS total_sales
 FROM payment AS p
-INNER JOIN rental AS r 
+INNER JOIN rental AS r
     ON p.rental_id = r.rental_id
-INNER JOIN inventory AS i 
+INNER JOIN inventory AS i
     ON r.inventory_id = i.inventory_id
-INNER JOIN film AS f 
+INNER JOIN film AS f
     ON i.film_id = f.film_id
-INNER JOIN film_category AS fc 
+INNER JOIN film_category AS fc
     ON f.film_id = fc.film_id
-INNER JOIN category AS c 
+INNER JOIN category AS c
     ON fc.category_id = c.category_id
 GROUP BY c.name
 ORDER BY total_sales DESC;

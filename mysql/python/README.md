@@ -256,7 +256,7 @@ print(cursor.rowcount, "record inserted")
 
 ```python
 select_movies_query = """
-SELECT 
+SELECT
     title, c
     ollection_in_mil
 FROM movies
@@ -271,8 +271,8 @@ with connection.cursor() as cursor:
 
 ```python
 select_movies_query = """
-SELECT 
-    CONCAT(first_name, " ", last_name), 
+SELECT
+    CONCAT(first_name, " ", last_name),
     COUNT(*) as num
 FROM reviewers
 INNER JOIN ratings
@@ -375,7 +375,7 @@ metadata.create_all(engine) #Creates the table
 
 ### insert into table
 
-query = db.insert(emp) 
+query = db.insert(emp)
 values_list = [{'Id':'2', 'name':'ram', 'salary':80000, 'active':False},
                {'Id':'3', 'name':'ramesh', 'salary':70000, 'active':True}]
 ResultProxy = connection.execute(query,values_list)

@@ -8,7 +8,7 @@
 DROP TABLE IF EXISTS table_name;
 CREATE TABLE table_name(
     column_name1 datatype,
-    column_name2 datatype,  
+    column_name2 datatype,
     column_name3 datatype,
     PRIMARY KEY(column_name1)
 )
@@ -21,7 +21,7 @@ VALUES (value1, value2, value3);
 
 ```sql
 DROP TABLE IF EXISTS table_name;
-CREATE TABLE table_name 
+CREATE TABLE table_name
 AS
     SELECT column_name1, column_name2, column_name3
     FROM another_table

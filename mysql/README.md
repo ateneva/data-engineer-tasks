@@ -51,7 +51,7 @@ services:
     image: mysql
     restart: always
     command: --default-authentication-plugin=mysql_native_password
-    ports: 
+    ports:
       - "3306:3306"
     hostname: '%'
     environment:
@@ -60,7 +60,7 @@ services:
       MYSQL_PASSWORD: ateneva_rentals
       MYSQL_DATABASE: dvd
       DATA: /var/lib/mysql
-    volumes: 
+    volumes:
       - /var/lib/mysql
 ```
 

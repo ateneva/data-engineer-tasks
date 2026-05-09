@@ -86,4 +86,3 @@ ALTER TABLE store DROP FOREIGN KEY;
 --
 -- Table structure for table `payment`
 --
-
