@@ -1,13 +1,12 @@
 """Test the validity of all DAGs. **USED BY DEV PARSE COMMAND DO NOT EDIT**"""
 
-from contextlib import contextmanager
 import logging
 import os
+from contextlib import contextmanager
 
 import pytest
-
-from airflow.models import DagBag, Variable, Connection
 from airflow.hooks.base import BaseHook
+from airflow.models import Connection, DagBag, Variable
 from airflow.utils.db import initdb
 
 # init airflow database
@@ -17,7 +16,8 @@ initdb()
 
 
 # =========== MONKEYPATCH BaseHook.get_connection() ===========
-def basehook_get_connection_monkeypatch(key: str, *args, **kwargs):
+def basehook_get_connection_monkeypatch(key: str, *args, **kwargs):  # pylint: disable=W0613
+    """Return a mocked Connection object during DAG parsing."""
     print(
         f"Attempted to fetch connection during parse returning an empty Connection object for {key}"
     )
@@ -29,14 +29,13 @@ BaseHook.get_connection = basehook_get_connection_monkeypatch
 
 
 # =========== MONKEYPATCH OS.GETENV() ===========
-def os_getenv_monkeypatch(key: str, *args, **kwargs):
+def os_getenv_monkeypatch(key: str, *args, **kwargs):  # pylint: disable=W0613
+    """Return mocked environment variable values during DAG parsing."""
     default = None
     if args:
         default = args[0]  # os.getenv should get at most 1 arg after the key
     if kwargs:
-        default = kwargs.get(
-            "default", None
-        )  # and sometimes kwarg if people are using the sig
+        default = kwargs.get("default", None)  # and sometimes kwarg if people are using the sig
 
     env_value = os.environ.get(key, None)
 
@@ -57,11 +56,16 @@ os.getenv = os_getenv_monkeypatch
 # =========== MONKEYPATCH VARIABLE.GET() ===========
 
 
+# pylint: disable=C0103
 class magic_dict(dict):
+    """A dict-like object that returns mocked values for missing keys."""
+
     def __init__(self, *args, **kwargs):
+        """Initialize magic_dict with provided args/kwargs."""
         self.update(*args, **kwargs)
 
     def __getitem__(self, key):
+        """Return a mocked value for any missing key access."""
         return {}.get(key, "MOCKED_KEY_VALUE")
 
 
@@ -69,9 +73,8 @@ _no_default = object()  # allow falsey defaults
 
 
 def variable_get_monkeypatch(key: str, default_var=_no_default, deserialize_json=False):
-    print(
-        f"Attempted to get Variable value during parse, returning a mocked value for {key}"
-    )
+    """Return mocked Airflow Variable values during DAG parsing."""
+    print(f"Attempted to get Variable value during parse, returning a mocked value for {key}")
 
     if default_var is not _no_default:
         return default_var
@@ -129,13 +132,13 @@ def get_import_errors():
 )
 def test_file_imports(rel_path, rv):
     """Test for import errors on a file"""
+    exceptions = []
     if os.path.exists(".astro/dag_integrity_exceptions.txt"):
-        with open(".astro/dag_integrity_exceptions.txt", "r") as f:
+        with open(".astro/dag_integrity_exceptions.txt", "r", encoding="utf-8") as f:
             exceptions = f.readlines()
     print(f"Exceptions: {exceptions}")
     if (rv != "No import errors") and rel_path not in exceptions:
         # If rv is not "No import errors," consider it a failed test
-        raise Exception(f"{rel_path} failed to import with message \n {rv}")
-    else:
-        # If rv is "No import errors," consider it a passed test
-        print(f"{rel_path} passed the import test")
+        raise AssertionError(f"{rel_path} failed to import with message \n {rv}")
+    # If rv is "No import errors," consider it a passed test
+    print(f"{rel_path} passed the import test")

@@ -1,14 +1,16 @@
 """Example DAGs test. This test ensures that all Dags have tags, retries set to two, and no import errors. This is an example pytest and may not be fit the context of your DAGs. Feel free to add and remove tests."""
 
-import os
 import logging
+import os
 from contextlib import contextmanager
+
 import pytest
 from airflow.models import DagBag
 
 
 @contextmanager
 def suppress_logging(namespace):
+    """Context manager to temporarily disable logging for a namespace."""
     logger = logging.getLogger(namespace)
     old_value = logger.disabled
     logger.disabled = True
@@ -53,15 +55,13 @@ def get_dags():
 def test_file_imports(rel_path, rv):
     """Test for import errors on a file"""
     if rel_path and rv:
-        raise Exception(f"{rel_path} failed to import with message \n {rv}")
+        raise AssertionError(f"{rel_path} failed to import with message \n {rv}")
 
 
 APPROVED_TAGS = {}
 
 
-@pytest.mark.parametrize(
-    "dag_id,dag,fileloc", get_dags(), ids=[x[2] for x in get_dags()]
-)
+@pytest.mark.parametrize("dag_id,dag,fileloc", get_dags(), ids=[x[2] for x in get_dags()])
 def test_dag_tags(dag_id, dag, fileloc):
     """
     test if a DAG is tagged and if those TAGs are in the approved list
@@ -71,9 +71,7 @@ def test_dag_tags(dag_id, dag, fileloc):
         assert not set(dag.tags) - APPROVED_TAGS
 
 
-@pytest.mark.parametrize(
-    "dag_id,dag, fileloc", get_dags(), ids=[x[2] for x in get_dags()]
-)
+@pytest.mark.parametrize("dag_id,dag, fileloc", get_dags(), ids=[x[2] for x in get_dags()])
 def test_dag_retries(dag_id, dag, fileloc):
     """
     test if a DAG has retries set

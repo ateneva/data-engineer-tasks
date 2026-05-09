@@ -20,10 +20,10 @@ first DAG tutorial: https://www.astronomer.io/docs/learn/get-started-with-airflo
 ![Picture of the ISS](https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2010/02/space_station_over_earth/10293696-3-eng-GB/Space_Station_over_Earth_card_full.jpg)
 """
 
+import requests
 from airflow import Dataset
 from airflow.decorators import dag, task
 from pendulum import datetime
-import requests
 
 
 # Define the basic parameters of the DAG, like schedule and start_date
@@ -36,6 +36,7 @@ import requests
     tags=["example"],
 )
 def example_astronauts():
+    """Example DAG that retrieves astronauts and prints their craft."""
     # Define tasks
     @task(
         # Define a dataset outlet for the task. This can be used to schedule downstream DAGs when this task has run.
@@ -53,7 +54,7 @@ def example_astronauts():
             r.raise_for_status()
             number_of_people_in_space = r.json()["number"]
             list_of_people_in_space = r.json()["people"]
-        except:
+        except Exception:
             print("API currently not available, using hardcoded data instead.")
             number_of_people_in_space = 12
             list_of_people_in_space = [
@@ -71,9 +72,7 @@ def example_astronauts():
                 {"craft": "Tiangong", "name": "Ye Guangfu"},
             ]
 
-        context["ti"].xcom_push(
-            key="number_of_people_in_space", value=number_of_people_in_space
-        )
+        context["ti"].xcom_push(key="number_of_people_in_space", value=number_of_people_in_space)
         return list_of_people_in_space
 
     @task
