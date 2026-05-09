@@ -1,13 +1,11 @@
 # Enforcing Code Quality
 
-<!-- markdownlint-disable MD007 -->
-
 <!-- TOC -->
 
 - [Enforcing Code Quality](#enforcing-code-quality)
-    - [YAML Linting](#yaml-linting)
-    - [pre-commit hooks](#pre-commit-hooks)
-    - [Pylint for python linting](#pylint-for-python-linting)
+  - [YAML Linting](#yaml-linting)
+  - [pre-commit hooks](#pre-commit-hooks)
+  - [Pylint for python linting](#pylint-for-python-linting)
 
 <!-- /TOC -->
 
