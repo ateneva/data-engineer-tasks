@@ -7,3 +7,4 @@ deactivmysqlclient==2.2.7
 mysql-connector-python==9.4.0
 pymysql==1.1.2
 sqlalchemy==2.0.48
+sqlfluff==4.0.0

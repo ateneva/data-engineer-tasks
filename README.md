@@ -11,6 +11,7 @@
       - [2. Consolidation](#2-consolidation)
       - [3. Deep Analysis](#3-deep-analysis)
   - [Markdown Linting](#markdown-linting)
+  - [SQL Linting](#sql-linting)
   - [pre-commit hooks](#pre-commit-hooks)
 
 <!-- /TOC -->
@@ -90,6 +91,28 @@ This document provides a detailed comparison between Pylint and Ruff to help you
 ## Markdown Linting
 
 - markdownlint rules have been defined in `.markdownlint.yaml` and are enforced via `pymarkdownlint` pre-commit hooks
+
+## SQL Linting
+
+To see if your SQL is compliant to the defined `mysql` standard, you can run the following commands
+
+```bash
+# lint a specific file
+sqlfluff lint path/to/file.sql
+
+# lint a file directory
+sqlfluff lint directory/of/sql/files
+
+# let the linter fix your code
+sqlfluff fix folder/file.sql
+
+# lint with a specific dialect
+ sqlfluff lint --dialect ansi path/to/file.sql
+ sqlfluff fix --dialect ansi path/to/file.sql
+
+## available dialects include:
+# ansi, athena, bigquery, clickhouse, databricks, db2, doris, duckdb, exasol, flink, greenplum, hive, impala, mariadb, materialize, mysql, oracle, postgres, redshift, snowflake, soql, sparksql, sqlite, starrocks, teradata, trino, tsql, vertica
+```
 
 ## [pre-commit hooks](https://github.com/pre-commit/pre-commit-hooks)
 
