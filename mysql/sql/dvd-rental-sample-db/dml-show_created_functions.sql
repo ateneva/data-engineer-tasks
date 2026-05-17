@@ -1,7 +1,7 @@
 SELECT
-    ROUTINE_NAME,
-    DATA_TYPE AS RETURN_TYPE,
-    IS_DETERMINISTIC,
-    LAST_ALTERED
-FROM information_schema.ROUTINES
-WHERE ROUTINE_SCHEMA = 'dvd';
+	routine_name,
+	data_type AS return_type,
+	is_deterministic,
+	last_altered
+FROM information_schema.routines
+WHERE routine_schema = 'dvd';

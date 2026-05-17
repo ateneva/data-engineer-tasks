@@ -7,6 +7,12 @@ repos:
       - id: check-yaml
         include: \.(yaml|yml)$
 
+  - repo: https://github.com/pycqa/pylint
+    rev: v4.0.5
+    hooks:
+      - id: pylint
+        files: \.py$
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.4.4
     hooks:
@@ -14,11 +20,16 @@ repos:
         args: [ check --fix .]
       - id: ruff-format
 
-  - repo: https://github.com/pycqa/pylint
-    rev: v4.0.5
+  - repo: https://github.com/pre-commit/mirrors-autopep8
+    rev: v2.0.4
     hooks:
-      - id: pylint
-        files: \.py$
+      - id: autopep8
+        args: [--in-place, --aggressive]
+
+  - repo: https://github.com/psf/black
+    rev: 24.3.0
+    hooks:
+      - id: black
 
   - repo: https://github.com/sqlfluff/sqlfluff
     rev: 3.2.3
