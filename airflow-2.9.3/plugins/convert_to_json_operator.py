@@ -12,6 +12,7 @@ from airflow.providers.google.cloud.hooks.gcs import GCSHook
 
 class ConvertToJSON(BaseOperator):
     """Operator to convert CSVs stored in GCS to newline-delimited JSON and write back to GCS."""
+
     template_fields: Sequence[str] = "source_gcs_prefix"
 
     # pylint: disable=R0913,R0917
@@ -37,7 +38,9 @@ class ConvertToJSON(BaseOperator):
         :return: temp folder where the downloaded file is stored
         """
         gcs = GCSHook(gcp_conn_id=self.gcp_conn_id)
-        blobs = gcs.list(self.source_gcs_bucket, prefix=self.source_gcs_prefix, delimiter="/")
+        blobs = gcs.list(
+            self.source_gcs_bucket, prefix=self.source_gcs_prefix, delimiter="/"
+        )
         logging.info("available files: %s", blobs)
 
         # download all identified files in temp directory

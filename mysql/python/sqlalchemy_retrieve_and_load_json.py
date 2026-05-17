@@ -49,7 +49,9 @@ def retrieve_data(link):
 def new_data(daily_comics):
     """Checks if the retrieved data is new by comparing the date of the comic with today's date."""
     today_date = datetime(
-        int(daily_comics[0]["year"]), int(daily_comics[0]["month"]), int(daily_comics[0]["day"])
+        int(daily_comics[0]["year"]),
+        int(daily_comics[0]["month"]),
+        int(daily_comics[0]["day"]),
     ).strftime("%Y-%m-%d")
     if today_date == today:
         return True

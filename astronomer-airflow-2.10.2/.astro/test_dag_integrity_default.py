@@ -12,11 +12,14 @@ from airflow.utils.db import initdb
 # init airflow database
 initdb()
 
-# The following code patches errors caused by missing OS Variables, Airflow Connections, and Airflow Variables
+# The following code patches errors caused by missing OS Variables,
+# Airflow Connections, and Airflow Variables
 
 
 # =========== MONKEYPATCH BaseHook.get_connection() ===========
-def basehook_get_connection_monkeypatch(key: str, *args, **kwargs):  # pylint: disable=W0613
+def basehook_get_connection_monkeypatch(
+    key: str, *args, **kwargs
+):  # pylint: disable=W0613
     """Return a mocked Connection object during DAG parsing."""
     print(
         f"Attempted to fetch connection during parse returning an empty Connection object for {key}"
@@ -35,7 +38,9 @@ def os_getenv_monkeypatch(key: str, *args, **kwargs):  # pylint: disable=W0613
     if args:
         default = args[0]  # os.getenv should get at most 1 arg after the key
     if kwargs:
-        default = kwargs.get("default", None)  # and sometimes kwarg if people are using the sig
+        default = kwargs.get(
+            "default", None
+        )  # and sometimes kwarg if people are using the sig
 
     env_value = os.environ.get(key, None)
 
@@ -47,7 +52,8 @@ def os_getenv_monkeypatch(key: str, *args, **kwargs):  # pylint: disable=W0613
         return None
     if default:
         return default  # otherwise return whatever default has been passed
-    return f"MOCKED_{key.upper()}_VALUE"  # if absolutely nothing has been passed - return the mocked value
+    # if absolutely nothing has been passed - return the mocked value
+    return f"MOCKED_{key.upper()}_VALUE"
 
 
 os.getenv = os_getenv_monkeypatch
@@ -74,7 +80,9 @@ _no_default = object()  # allow falsey defaults
 
 def variable_get_monkeypatch(key: str, default_var=_no_default, deserialize_json=False):
     """Return mocked Airflow Variable values during DAG parsing."""
-    print(f"Attempted to get Variable value during parse, returning a mocked value for {key}")
+    print(
+        f"Attempted to get Variable value during parse, returning a mocked value for {key}"
+    )
 
     if default_var is not _no_default:
         return default_var

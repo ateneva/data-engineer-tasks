@@ -34,7 +34,9 @@ class CSVHandler:
         with open(self.file_path, "r", encoding=self.csv_encoding) as csv_file:
             reader = csv.DictReader(csv_file, delimiter=self.csv_delimiter)
             with open(output_file, "w", newline="", encoding="utf8") as output_csv_file:
-                writer = csv.DictWriter(output_csv_file, reader.fieldnames, delimiter=new_delimiter)
+                writer = csv.DictWriter(
+                    output_csv_file, reader.fieldnames, delimiter=new_delimiter
+                )
                 writer.writeheader()
                 writer.writerows(reader)
         logging.info("Converting %s to %s complete", self.file_path, output_file)
@@ -76,7 +78,9 @@ class CSVHandler:
                     if len(record) > 0:
                         json_file.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-    def zipped_csv_to_new_line_delimited_json(self, json_file_path: str, compressed=True):
+    def zipped_csv_to_new_line_delimited_json(
+        self, json_file_path: str, compressed=True
+    ):
         """converts zipped csv files to (compressed) json new line delimited
         :param json_file_path: file path where the json file should be saved
         :param compressed: if the converted file should be gzip compressed or not
@@ -94,17 +98,24 @@ class CSVHandler:
                         if compressed:
                             with gzip.open(json_file_path + ".gz", "wb") as json_file:
                                 for record in json_data:
-                                    record.update({"_processed_at": f"{datetime.now()}"})
+                                    record.update(
+                                        {"_processed_at": f"{datetime.now()}"}
+                                    )
                                     record_str = json.dumps(record, ensure_ascii=False)
                                     if len(record) > 0:
                                         json_file.write(str.encode(record_str + "\n"))
                         else:
-                            with open(json_file_path, "w", encoding="utf-8") as json_file:
+                            with open(
+                                json_file_path, "w", encoding="utf-8"
+                            ) as json_file:
                                 for record in json_data:
-                                    record.update({"_processed_at": f"{datetime.now()}"})
+                                    record.update(
+                                        {"_processed_at": f"{datetime.now()}"}
+                                    )
                                     if len(record) > 0:
                                         json_file.write(
-                                            json.dumps(record, ensure_ascii=False) + "\n"
+                                            json.dumps(record, ensure_ascii=False)
+                                            + "\n"
                                         )
                         logger.info("Converted file is %s", json_file_path)
                 else:

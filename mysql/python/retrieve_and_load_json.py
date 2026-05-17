@@ -19,7 +19,9 @@ def retrieve_data(link):
 def establish_connection(ip, username, credentials, database):
     """Establishes a connection to a MySQL database and prints the connection object."""
     try:
-        with connect(host=ip, user=username, password=credentials, database=database) as connection:
+        with connect(
+            host=ip, user=username, password=credentials, database=database
+        ) as connection:
             print(connection)
     except Error as err:
         print(err)

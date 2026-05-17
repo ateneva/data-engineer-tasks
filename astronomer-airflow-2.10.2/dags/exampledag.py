@@ -37,9 +37,11 @@ from pendulum import datetime
 )
 def example_astronauts():
     """Example DAG that retrieves astronauts and prints their craft."""
+
     # Define tasks
     @task(
-        # Define a dataset outlet for the task. This can be used to schedule downstream DAGs when this task has run.
+        # Define a dataset outlet for the task. This can be used to schedule
+        # downstream DAGs when this task has run.
         outlets=[Dataset("current_astronauts")]
     )  # Define that this task updates the `current_astronauts` Dataset
     def get_astronauts(**context) -> list[dict]:
@@ -72,7 +74,9 @@ def example_astronauts():
                 {"craft": "Tiangong", "name": "Ye Guangfu"},
             ]
 
-        context["ti"].xcom_push(key="number_of_people_in_space", value=number_of_people_in_space)
+        context["ti"].xcom_push(
+            key="number_of_people_in_space", value=number_of_people_in_space
+        )
         return list_of_people_in_space
 
     @task

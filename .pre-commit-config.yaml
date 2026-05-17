@@ -13,19 +13,6 @@ repos:
       - id: pylint
         files: \.py$
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.4.4
-    hooks:
-      - id: ruff
-        args: [ check --fix .]
-      - id: ruff-format
-
-  - repo: https://github.com/pre-commit/mirrors-autopep8
-    rev: v2.0.4
-    hooks:
-      - id: autopep8
-        args: [--in-place, --aggressive]
-
   - repo: https://github.com/psf/black
     rev: 24.3.0
     hooks:
