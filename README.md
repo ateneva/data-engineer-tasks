@@ -131,4 +131,7 @@ pre-commit install
 
 # run against all existing files
 pre-commit run --all-files
+
+# run against all markdown files in the docs folder
+pre-commit run markdownlint --files $(git ls-files 'docs/**/*.md')
 ```
