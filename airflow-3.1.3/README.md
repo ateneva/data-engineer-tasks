@@ -6,15 +6,15 @@
 <!-- TOC -->
 
 - [Set up Airflow local instance](#set-up-airflow-local-instance)
-    - [Set up virtual environment with the correct python version & activate it](#set-up-virtual-environment-with-the-correct-python-version--activate-it)
-    - [Fetch docker-compose.yaml from the official docs](#fetch-docker-composeyaml-from-the-official-docs)
-        - [Ensure the docker-compose file uses image compatible with your python installation](#ensure-the-docker-compose-file-uses-image-compatible-with-your-python-installation)
-            - [Apache Airflow 2.9.3 is compatible with the following Python versions](#apache-airflow-293-is-compatible-with-the-following-python-versions)
-    - [Set up the right Airflow user](#set-up-the-right-airflow-user)
-    - [Initialize airflow.cfg with default values](#initialize-airflowcfg-with-default-values)
-    - [Spin up the local instance](#spin-up-the-local-instance)
-        - [gracefully stop the local instance](#gracefully-stop-the-local-instance)
-    - [References](#references)
+  - [Set up virtual environment with the correct python version \& activate it](#set-up-virtual-environment-with-the-correct-python-version--activate-it)
+  - [Fetch `docker-compose.yaml` from the official docs](#fetch-docker-composeyaml-from-the-official-docs)
+    - [Ensure the docker-compose file uses image compatible with your python installation](#ensure-the-docker-compose-file-uses-image-compatible-with-your-python-installation)
+      - [Apache Airflow 2.9.3 is compatible with the following Python versions](#apache-airflow-293-is-compatible-with-the-following-python-versions)
+  - [Set up the right Airflow user](#set-up-the-right-airflow-user)
+  - [Initialize `airflow.cfg` with default values](#initialize-airflowcfg-with-default-values)
+  - [Spin up the local instance](#spin-up-the-local-instance)
+    - [gracefully stop the local instance](#gracefully-stop-the-local-instance)
+  - [References](#references)
 
 <!-- /TOC -->
 
@@ -22,8 +22,8 @@
 
 ```bash
 # 3.1.3
-python3.12 -m venv airflow-3.1.1
-source airflow-3.1.1/bin/activate
+python3.12 -m venv airflow-3.1.3-env
+source airflow-3.1.3-env/bin/activate
 ```
 
 ## Fetch `docker-compose.yaml` from the official docs
@@ -82,7 +82,11 @@ docker compose --file docker-compose.yml run airflow-cli airflow config list
 You can test a DAG locally by spinning up a local airflow instance using `docker compose`
 
 ```bash
+# generic
 docker compose --file docker-compose.yml up
+
+# repo specific
+docker compose --file docker-compose-airflow-3.1.3.yaml up
 ```
 
 You should be able to access Airflow UI on <http://localhost:8080>
@@ -92,7 +96,11 @@ You should be able to access Airflow UI on <http://localhost:8080>
 Once finished testing, you can bring down your airflow instance by running
 
 ```bash
+# generic
 docker compose --file docker-compose.yml down
+
+# repo specific
+docker compose --file docker-compose-airflow-3.1.3.yaml down
 ```
 
 ---
