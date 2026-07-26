@@ -1,5 +1,6 @@
 [sqlfluff]
 dialect = mysql
+exclude_patterns = mysql/sql/dvd-rental-sample-db
 
 [sqlfluff:indentation]
 tab_space_size = 4
