@@ -1,18 +1,20 @@
-version: '3.1'
+version: '3.8'
 
 services:
   dvd_rental:
-    image: mysql
+    image: mysql:8.0
     restart: always
     command: --default-authentication-plugin=mysql_native_password
     ports:
-      - "3306:3306"
-    hostname: '%'
+      - "127.0.0.1:3306:3306"  # Localhost only for security
+    hostname: 'dvd-mysql'
     environment:
-      MYSQL_ROOT_PASSWORD: rentals
-      MYSQL_USER: ateneva
-      MYSQL_PASSWORD: ateneva_rentals
-      MYSQL_DATABASE: dvd
-      DATA: /var/lib/mysql
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
     volumes:
-      - /var/lib/mysql
+      - mysql_rental_data:/var/lib/mysql
+
+volumes:
+  mysql_rental_data:
