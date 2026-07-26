@@ -7,7 +7,7 @@ USE dvd;
 -- Dumping data for table category
 --
 
-
+LOCK TABLES `category` WRITE;
 INSERT INTO category VALUES (1, 'Action', '2006-02-15 04:46:27'),
 (2, 'Animation', '2006-02-15 04:46:27'),
 (3, 'Children', '2006-02-15 04:46:27'),
@@ -24,4 +24,4 @@ INSERT INTO category VALUES (1, 'Action', '2006-02-15 04:46:27'),
 (14, 'Sci-Fi', '2006-02-15 04:46:27'),
 (15, 'Sports', '2006-02-15 04:46:27'),
 (16, 'Travel', '2006-02-15 04:46:27');
-COMMIT;
+UNLOCK TABLES;

@@ -7,6 +7,7 @@ USE dvd;
 -- Dumping data for table city
 --
 
+LOCK TABLES city WRITE;
 
 INSERT INTO city VALUES (1,'A Coruña (La Coruña)',87,'2006-02-15 04:45:25'),
 (2,'Abha',82,'2006-02-15 04:45:25'),
@@ -608,4 +609,5 @@ INSERT INTO city VALUES (1,'A Coruña (La Coruña)',87,'2006-02-15 04:45:25'),
 (598,'Zhezqazghan',51,'2006-02-15 04:45:25'),
 (599,'Zhoushan',23,'2006-02-15 04:45:25'),
 (600,'Ziguinchor',83,'2006-02-15 04:45:25');
+UNLOCK TABLES;
 COMMIT;

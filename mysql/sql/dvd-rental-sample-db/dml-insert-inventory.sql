@@ -7,6 +7,9 @@ USE dvd;
 -- Dumping data for table inventory
 --
 
+
+LOCK TABLES inventory WRITE;
+
 INSERT INTO inventory VALUES (1,1,1,'2006-02-15 05:09:17'),
 (2,1,1,'2006-02-15 05:09:17'),
 (3,1,1,'2006-02-15 05:09:17'),
@@ -4588,4 +4591,5 @@ INSERT INTO inventory VALUES (1,1,1,'2006-02-15 05:09:17'),
 (4579,1000,2,'2006-02-15 05:09:17'),
 (4580,1000,2,'2006-02-15 05:09:17'),
 (4581,1000,2,'2006-02-15 05:09:17');
+UNLOCK TABLES;
 COMMIT;

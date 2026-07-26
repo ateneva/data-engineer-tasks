@@ -2,18 +2,18 @@
 -- View structure for view `customer_list`
 --
 
-CREATE VIEW customer_list
+CREATE OR REPLACE VIEW customer_list
 AS
 SELECT
-	cu.customer_id                                    AS id,
+	cu.customer_id                           AS id,
 	a.address,
-	a.postal_code                                     AS zip_code,
+	a.postal_code                            AS zip_code,
 	a.phone,
 	city.city,
 	country.country,
 	cu.store_id,
-	CONCAT(cu.first_name, _utf8mb4 ' ', cu.last_name) AS staff_name,
-	IF(cu.active, _utf8mb4 'active', _utf8mb4 '')     AS notes
+	CONCAT(cu.first_name, ' ', cu.last_name) AS staff_name,
+	IF(cu.is_active, 'active', '')           AS notes
 FROM customer AS cu
 	INNER JOIN address AS a
 		ON cu.address_id = a.address_id
@@ -25,12 +25,12 @@ FROM customer AS cu
 -- View structure for view `film_list`
 --
 
-CREATE VIEW film_list
+CREATE OR REPLACE VIEW film_list
 AS
 SELECT
 	film.film_id,
 	film.title,
-	film.description,
+	film.title_description,
 	category.category_name,
 	film.rental_rate,
 	film.movie_length,
@@ -50,12 +50,12 @@ FROM category
 -- View structure for view `nicer_but_slower_film_list`
 --
 
-CREATE VIEW nicer_but_slower_film_list
+CREATE OR REPLACE VIEW nicer_but_slower_film_list
 AS
 SELECT
 	film.film_id,
 	film.title,
-	film.description,
+	film.title_description,
 	category.category_name,
 	film.rental_rate,
 	film.movie_length,
@@ -81,7 +81,7 @@ FROM category
 -- View structure for view `staff_list`
 --
 
-CREATE VIEW staff_list
+CREATE OR REPLACE VIEW staff_list
 AS
 SELECT
 	s.staff_id                                      AS id,
@@ -104,7 +104,7 @@ FROM staff AS s
 -- View structure for view `sales_by_store`
 --
 
-CREATE VIEW sales_by_store
+CREATE OR REPLACE VIEW sales_by_store
 AS
 SELECT
 	CONCAT(c.city, _utf8mb4 ',', cy.country)        AS store,
@@ -133,11 +133,11 @@ FROM payment AS p
 -- some titles belong to more than 1 category
 --
 
-CREATE VIEW sales_by_film_category
+CREATE OR REPLACE VIEW sales_by_film_category
 AS
 SELECT
-	c.name        AS category,
-	SUM(p.amount) AS total_sales
+	c.category_name AS category,
+	SUM(p.amount)   AS total_sales
 FROM payment AS p
 	INNER JOIN rental AS r
 		ON p.rental_id = r.rental_id
@@ -154,14 +154,14 @@ FROM payment AS p
 -- View structure for view `actor_info`
 --
 
-CREATE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW actor_info
+CREATE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW actor_info_view
 AS
 SELECT
 	a.actor_id,
 	a.first_name,
 	a.last_name,
 	GROUP_CONCAT(DISTINCT CONCAT(
-		c.name, ': ',
+		c.category_name, ': ',
 		(
 			SELECT GROUP_CONCAT(f.title ORDER BY f.title separator ', ')
 			FROM dvd.film AS f
@@ -174,7 +174,7 @@ SELECT
 				AND fa.actor_id = a.actor_id
 		)
 	)
-	ORDER BY c.name separator '; ')
+	ORDER BY c.category_name separator '; ')
 		AS film_info
 FROM dvd.actor AS a
 	LEFT JOIN dvd.film_actor AS fa

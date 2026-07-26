@@ -6,6 +6,9 @@ USE dvd;
 -- Dumping data for table film_category
 --
 
+
+LOCK TABLES film_category WRITE;
+
 INSERT INTO film_category VALUES (1,6,'2006-02-15 05:07:09'),
 (2,11,'2006-02-15 05:07:09'),
 (3,6,'2006-02-15 05:07:09'),
@@ -1006,4 +1009,5 @@ INSERT INTO film_category VALUES (1,6,'2006-02-15 05:07:09'),
 (998,11,'2006-02-15 05:07:09'),
 (999,3,'2006-02-15 05:07:09'),
 (1000,5,'2006-02-15 05:07:09');
+UNLOCK TABLES;
 COMMIT;

@@ -7,6 +7,8 @@ USE dvd;
 -- Dumping data for table country
 --
 
+LOCK TABLES country WRITE;
+
 INSERT INTO country VALUES (1, 'Afghanistan', '2006-02-15 04:44:00'),
 (2, 'Algeria', '2006-02-15 04:44:00'),
 (3, 'American Samoa', '2006-02-15 04:44:00'),
@@ -116,4 +118,5 @@ INSERT INTO country VALUES (1, 'Afghanistan', '2006-02-15 04:44:00'),
 (107, 'Yemen', '2006-02-15 04:44:00'),
 (108, 'Yugoslavia', '2006-02-15 04:44:00'),
 (109, 'Zambia', '2006-02-15 04:44:00');
+UNLOCK TABLES;
 COMMIT;
